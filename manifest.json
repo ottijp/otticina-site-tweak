@@ -11,7 +11,8 @@
       "matches": [
         "https://www.google.com/search?*",
         "https://duckduckgo.com/*",
-        "https://*.duckduckgo.com/*"
+        "https://*.duckduckgo.com/*",
+        "https://www.youtube.com/*"
       ],
       "js": ["content.js"],
       "run_at": "document_idle"
