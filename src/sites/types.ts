@@ -5,5 +5,6 @@ export type SiteStrategy = {
 
 export type SearchResultStrategy = {
   matches(url: URL): boolean
+  hasResults(): boolean
   process(helpers: { matches(result: HTMLElement): boolean; hide(result: HTMLElement): void }): void
 }

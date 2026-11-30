@@ -49,16 +49,38 @@ async function processResults(site: SearchResultStrategy): Promise<void> {
     console.error('otticina site tweak: invalid regular expression', error)
     return
   }
-  if (!regexes.length) return
-
   function matches(result: HTMLElement): boolean {
     if (result.style.getPropertyValue('display') === 'none') return false
     const fields = [result.textContent || '', ...urls(result)]
     return regexes.some((regex) => fields.some((field) => regex.test(field)))
   }
 
+  let foundResults = false
+  let notice: HTMLElement | undefined
   function scan() {
+    if (site.hasResults()) {
+      foundResults = true
+      notice?.remove()
+    }
     site.process({ matches, hide })
   }
   observeChanges(scan, ['href', 'data-lpage'])
+  if (new URLSearchParams(location.search).has('q')) {
+    setTimeout(() => {
+      if (foundResults) return
+      notice = document.createElement('div')
+      notice.setAttribute('role', 'alert')
+      notice.style.cssText =
+        'position:fixed;top:16px;right:16px;z-index:2147483647;max-width:360px;padding:12px;background:#fff3cd;color:#332701;border:1px solid #b78600;border-radius:6px;font:14px sans-serif;box-shadow:0 2px 8px #0003'
+      notice.textContent =
+        'otticina site tweak: No search results were detected. The page layout may have changed, or there may be no results.'
+      const close = document.createElement('button')
+      close.type = 'button'
+      close.textContent = 'Dismiss'
+      close.style.cssText = 'display:block;margin-top:8px;cursor:pointer'
+      close.addEventListener('click', () => notice?.remove())
+      notice.append(close)
+      document.body.append(notice)
+    }, 5000)
+  }
 }
