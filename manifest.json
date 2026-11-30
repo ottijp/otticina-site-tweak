@@ -12,7 +12,8 @@
         "https://www.google.com/search?*",
         "https://duckduckgo.com/*",
         "https://*.duckduckgo.com/*",
-        "https://www.youtube.com/*"
+        "https://www.youtube.com/*",
+        "https://deck.blue/*"
       ],
       "js": ["content.js"],
       "run_at": "document_idle"
